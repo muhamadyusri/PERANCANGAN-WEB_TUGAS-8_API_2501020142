@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-red-600 text-white py-10 px-4 text-center shadow">
+    <h1 class="text-3xl md:text-4xl font-bold">⚡ Pokédex</h1>
+    <p class="mt-2 text-red-100">Data Pokémon dari PokéAPI</p>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="grid gap-3 md:grid-cols-2 mb-6">
+      <input id="search" type="text" placeholder="Cari Pokémon..."
+        class="px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-400" />
+      <select id="sort" class="px-4 py-2 rounded-lg border border-slate-300 bg-white">
+        <option value="id">Urutkan: Nomor</option>
+        <option value="name">Urutkan: Nama (A-Z)</option>
+      </select>
+    </div>
+
+    <p id="status" class="text-center text-slate-500 py-10">Memuat data...</p>
+    <p id="count" class="text-sm text-slate-500 mb-3 hidden"></p>
+    <div id="grid" class="grid gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+  </main>
+
+  <div id="modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-xl">
+      <div class="bg-slate-100 flex justify-center"><img id="m-img" class="h-48 w-48 object-contain" alt="" /></div>
+      <div class="p-5">
+        <h2 id="m-name" class="text-2xl font-bold capitalize"></h2>
+        <div id="m-body" class="mt-3 text-sm space-y-2">Memuat...</div>
+        <button id="m-close" class="mt-5 w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-sm text-slate-500 py-6">Dibuat dengan HTML, Tailwind CSS &amp; JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
